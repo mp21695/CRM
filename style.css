@@ -1,0 +1,251 @@
+/* * Professional JavaFX Stylesheet
+ * Palette: Deep Blue (#1a73e8), Soft Gray (#F7F9FC, #DCDFE4), Dark Text (#3c4043)
+ */
+
+/* Root Styling */
+.root {
+    -fx-font-family: "Segoe UI", "Inter", "Arial", sans-serif;
+    -fx-font-size: 14px; /* Slightly larger base font for readability */
+    -fx-base: #FFFFFF;
+    -fx-background: #F7F9FC; /* Very subtle off-white background */
+}
+
+/* --- Global Colors & Text --- */
+.label {
+    -fx-text-fill: #3c4043; /* Darker, professional text */
+}
+
+.form-title {
+    -fx-font-weight: bold;
+    -fx-font-size: 18px;
+    -fx-text-fill: #1a73e8; /* Primary Blue for titles */
+}
+
+.section-label {
+    -fx-text-fill: #5f6368; /* Subtle gray for section labels */
+}
+
+/* --- Layout Sections --- */
+.header {
+    -fx-background-color: linear-gradient(to right, #3c4043, #5f6368); /* Deeper, darker header */
+    -fx-text-fill: white;
+}
+
+.header-title {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 20px;
+}
+
+.footer {
+    -fx-background-color: #f1f3f4;
+    -fx-border-color: #DCDFE4;
+    -fx-border-width: 1 0 0 0;
+}
+
+.content-pane {
+    -fx-background-color: #F7F9FC;
+}
+
+/* --- Stat Cards --- */
+.stat-card {
+    -fx-background-color: white;
+    -fx-border-color: #DCDFE4;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    /* Very subtle shadow for a floating material look */
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);
+    -fx-min-width: 180px;
+    -fx-padding: 15;
+}
+
+.stat-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #7f8c8d;
+}
+
+.stat-value {
+    -fx-font-size: 30px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #1a73e8; /* Primary Blue */
+}
+
+/* --- Buttons --- */
+.button {
+    -fx-font-weight: 600;
+    -fx-padding: 10 20 10 20;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 5, 0, 0, 1);
+}
+
+/* Primary Button (Action) */
+.primary-button {
+    -fx-background-color: #1a73e8;
+    -fx-text-fill: white;
+}
+
+.primary-button:hover {
+    -fx-background-color: #1660c2;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);
+}
+
+.primary-button:pressed {
+    -fx-background-color: #124d9c;
+}
+
+/* Regular Button (Secondary) */
+.button {
+    -fx-background-color: white;
+    -fx-border-color: #DCDFE4;
+    -fx-border-width: 1;
+    -fx-text-fill: #3c4043;
+}
+
+.button:hover {
+    -fx-background-color: #f1f3f4;
+}
+
+.button:pressed {
+    -fx-background-color: #e8eaed;
+}
+
+/* --- Inputs: Text Field, Text Area, Date Picker --- */
+.text-field, .text-area, .combo-box, .date-picker .text-field {
+    -fx-background-color: white;
+    -fx-border-color: #DCDFE4; /* Light, soft border */
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 8;
+}
+
+.text-field:focused, .text-area:focused, .combo-box:focused, .date-picker:focused .text-field {
+    -fx-border-color: #1a73e8; /* Blue focus indicator */
+    -fx-border-width: 2;
+    -fx-effect: null;
+}
+
+.text-area .content {
+    -fx-background-color: white;
+    -fx-padding: 8;
+}
+
+/* --- ComboBox --- */
+.combo-box-base {
+    -fx-background-color: white;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: white;
+    -fx-border-color: #DCDFE4;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 10, 0, 0, 2);
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #F7F9FC;
+}
+
+.combo-box-popup .list-cell:selected {
+    -fx-background-color: #e8f0fe; /* Light blue selection */
+    -fx-text-fill: #1a73e8;
+}
+
+/* --- Tabs --- */
+.tab-pane {
+    -fx-background-color: #F7F9FC;
+    -fx-tab-min-height: 35px;
+}
+
+.tab-pane .tab-header-area {
+    -fx-background-color: white;
+}
+
+.tab {
+    -fx-background-color: white;
+    -fx-border-color: transparent;
+    -fx-padding: 10 20 10 20;
+    -fx-border-width: 0 0 2 0;
+}
+
+.tab:selected {
+    -fx-background-color: white;
+    -fx-border-color: #1a73e8;
+    -fx-border-width: 0 0 3px 0; /* Clear, sharp underline */
+}
+
+.tab:hover {
+    -fx-background-color: #f1f3f4;
+}
+
+.tab .tab-label {
+    -fx-text-fill: #5f6368;
+    -fx-font-weight: 500;
+}
+
+.tab:selected .tab-label {
+    -fx-text-fill: #1a73e8;
+    -fx-font-weight: bold;
+}
+
+/* --- Table View --- */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #DCDFE4;
+    -fx-border-width: 1;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+
+.table-view .column-header {
+    -fx-background-color: #f1f3f4; /* Light header background */
+    -fx-text-fill: #3c4043;
+    -fx-font-weight: 600;
+    -fx-padding: 12;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #f1f3f4;
+}
+
+.table-view .table-cell {
+    -fx-padding: 10 8 10 8;
+    -fx-border-color: transparent;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #e8f0fe; /* Very light blue selection */
+    -fx-text-fill: #3c4043;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #f7f9fc;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: white;
+}
+
+.table-row-cell:even {
+    -fx-background-color: #fcfcfc;
+}
+
+/* --- Separator and Scroll Bar --- */
+.separator {
+    -fx-background-color: #e8eaed;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #bdc3c7;
+    -fx-background-radius: 5;
+}
+
+/* --- Tooltip --- */
+.tooltip {
+    -fx-background-color: #3c4043;
+    -fx-text-fill: white;
+    -fx-background-radius: 4;
+    -fx-font-size: 13px;
+    -fx-padding: 5 10 5 10;
+}

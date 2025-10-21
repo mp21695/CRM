@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.crm.controller.MainController">
+
+    <!-- Top Menu Bar -->
+    <top>
+        <VBox>
+            <MenuBar>
+                <Menu text="File">
+                    <MenuItem text="Refresh" onAction="#handleRefresh"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Exit" onAction="#handleExit"/>
+                </Menu>
+                <Menu text="Help">
+                    <MenuItem text="About"/>
+                </Menu>
+            </MenuBar>
+
+            <!-- Header -->
+            <HBox styleClass="header" alignment="CENTER_LEFT" spacing="10">
+                <padding>
+                    <Insets top="15" right="20" bottom="15" left="20"/>
+                </padding>
+                <Label text="Mini CRM System" styleClass="header-title">
+                    <font>
+                        <Font name="System Bold" size="24"/>
+                    </font>
+                </Label>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+
+            <!-- Dashboard Tab -->
+            <Tab text="Dashboard">
+                <VBox spacing="20" styleClass="content-pane">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+
+                    <Label text="Dashboard Overview" styleClass="section-title">
+                        <font>
+                            <Font name="System Bold" size="18"/>
+                        </font>
+                    </Label>
+
+                    <GridPane hgap="20" vgap="20">
+                        <!-- Stats Cards -->
+                        <VBox styleClass="stat-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <padding>
+                                <Insets top="15" right="15" bottom="15" left="15"/>
+                            </padding>
+                            <Label text="Total Customers" styleClass="stat-label"/>
+                            <Label fx:id="totalCustomersLabel" text="0" styleClass="stat-value"/>
+                        </VBox>
+
+                        <VBox styleClass="stat-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <padding>
+                                <Insets top="15" right="15" bottom="15" left="15"/>
+                            </padding>
+                            <Label text="Pending Follow-ups" styleClass="stat-label"/>
+                            <Label fx:id="pendingFollowUpsLabel" text="0" styleClass="stat-value"/>
+                        </VBox>
+
+                        <VBox styleClass="stat-card" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                            <padding>
+                                <Insets top="15" right="15" bottom="15" left="15"/>
+                            </padding>
+                            <Label text="Overdue Follow-ups" styleClass="stat-label"/>
+                            <Label fx:id="overdueFollowUpsLabel" text="0" styleClass="stat-value"/>
+                        </VBox>
+
+                        <VBox styleClass="stat-card" GridPane.columnIndex="3" GridPane.rowIndex="0">
+                            <padding>
+                                <Insets top="15" right="15" bottom="15" left="15"/>
+                            </padding>
+                            <Label text="Recent Interactions" styleClass="stat-label"/>
+                            <Label fx:id="recentInteractionsLabel" text="0" styleClass="stat-value"/>
+                        </VBox>
+                    </GridPane>
+
+                    <Label text="Quick Actions" styleClass="section-title">
+                        <font>
+                            <Font name="System Bold" size="16"/>
+                        </font>
+                    </Label>
+
+                    <HBox spacing="10">
+                        <Button text="Add Customer" onAction="#handleAddCustomer" styleClass="primary-button"/>
+                        <Button text="Record Interaction" onAction="#handleAddInteraction" styleClass="primary-button"/>
+                        <Button text="Schedule Follow-up" onAction="#handleAddFollowUp" styleClass="primary-button"/>
+                    </HBox>
+                </VBox>
+            </Tab>
+
+            <!-- Customers Tab -->
+            <Tab text="Customers">
+                <VBox spacing="10" styleClass="content-pane">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Search:"/>
+                        <TextField fx:id="customerSearchField" promptText="Search by name, email, or company..."
+                                   prefWidth="300"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="Add Customer" onAction="#handleAddCustomer" styleClass="primary-button"/>
+                        <Button text="Edit" onAction="#handleEditCustomer"/>
+                        <Button text="Delete" onAction="#handleDeleteCustomer"/>
+                        <Button text="View Details" onAction="#handleViewCustomerDetails"/>
+                    </HBox>
+
+                    <TableView fx:id="customerTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="customerIdColumn" text="ID" prefWidth="50"/>
+                            <TableColumn fx:id="customerNameColumn" text="Name" prefWidth="150"/>
+                            <TableColumn fx:id="customerEmailColumn" text="Email" prefWidth="200"/>
+                            <TableColumn fx:id="customerPhoneColumn" text="Phone" prefWidth="120"/>
+                            <TableColumn fx:id="customerCompanyColumn" text="Company" prefWidth="150"/>
+                            <TableColumn fx:id="customerStatusColumn" text="Status" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- Interactions Tab -->
+            <Tab text="Interactions">
+                <VBox spacing="10" styleClass="content-pane">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+
+                    <HBox spacing="10" alignment="CENTER_RIGHT">
+                        <Button text="Add Interaction" onAction="#handleAddInteraction" styleClass="primary-button"/>
+                        <Button text="Delete" onAction="#handleDeleteInteraction"/>
+                    </HBox>
+
+                    <TableView fx:id="interactionTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="interactionIdColumn" text="ID" prefWidth="50"/>
+                            <TableColumn fx:id="interactionCustomerColumn" text="Customer" prefWidth="150"/>
+                            <TableColumn fx:id="interactionTypeColumn" text="Type" prefWidth="100"/>
+                            <TableColumn fx:id="interactionDateColumn" text="Date and Time" prefWidth="150"/>
+                            <TableColumn fx:id="interactionOutcomeColumn" text="Outcome" prefWidth="200"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- Follow-ups Tab -->
+            <!-- Follow-ups Tab -->
+            <Tab text="Follow-ups">
+                <VBox spacing="10" styleClass="content-pane">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+
+                    <HBox spacing="10" alignment="CENTER_RIGHT">
+                        <Button text="Schedule Follow-up" onAction="#handleAddFollowUp" styleClass="primary-button"/>
+                        <Button text="Delete" onAction="#handleDeleteFollowUp"/>
+                    </HBox>
+
+                    <TableView fx:id="followUpTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="followUpIdColumn" text="ID" prefWidth="50"/>
+                            <TableColumn fx:id="followUpCustomerColumn" text="Customer" prefWidth="150"/>
+                            <TableColumn fx:id="followUpTitleColumn" text="Title" prefWidth="200"/>
+                            <TableColumn fx:id="followUpDateColumn" text="Scheduled Date" prefWidth="150"/>
+                            <TableColumn fx:id="followUpPriorityColumn" text="Priority" prefWidth="100"/>
+                            <TableColumn fx:id="followUpStatusColumn" text="Status" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+    <bottom>
+        <HBox styleClass="footer" alignment="CENTER" spacing="10">
+            <padding>
+                <Insets top="10" right="20" bottom="10" left="20"/>
+            </padding>
+            <Label text="Mini CRM System v1.0"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

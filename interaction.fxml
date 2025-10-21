@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.crm.controller.InteractionController"
+      spacing="15" prefWidth="600" prefHeight="400"> <!-- Adjusted height from 550 to 400 -->
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Record Customer Interaction" styleClass="form-title">
+        <font>
+            <Font name="System Bold" size="18"/>
+        </font>
+    </Label>
+
+    <Separator/>
+
+    <GridPane hgap="10" vgap="15">
+        <padding>
+            <Insets top="10" right="10" bottom="10" left="10"/>
+        </padding>
+
+        <Label text="Customer:*" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <ComboBox fx:id="customerCombo" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                  prefWidth="300" promptText="Select customer"/>
+
+        <Label text="Interaction Type:*" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="typeCombo" GridPane.columnIndex="1" GridPane.rowIndex="1"
+                  prefWidth="300" promptText="Select type"/>
+
+        <Label text="Date:*" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <DatePicker fx:id="interactionDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="2"
+                    prefWidth="300"/>
+
+        <Label text="Time:*" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <TextField fx:id="interactionTimeField" GridPane.columnIndex="1" GridPane.rowIndex="3"
+                   prefWidth="300"/>
+
+        <Label text="Outcome:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <TextField fx:id="outcomeField" GridPane.columnIndex="1" GridPane.rowIndex="4"
+                   prefWidth="300" promptText="e.g., Positive, Follow-up needed, etc."/>
+
+        <Label text="Created By:" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+        <TextField fx:id="createdByField" GridPane.columnIndex="1" GridPane.rowIndex="5"
+                   prefWidth="300" promptText="Your name"/>
+
+        <!-- REMOVED: Notes Label and TextArea (Previously at rowIndex 6) -->
+
+    </GridPane>
+
+    <Region VBox.vgrow="ALWAYS"/>
+
+    <Separator/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button fx:id="saveButton" text="Save Interaction" onAction="#handleSave"
+                styleClass="primary-button" prefWidth="130"/>
+        <Button fx:id="cancelButton" text="Cancel" onAction="#handleCancel" prefWidth="100"/>
+    </HBox>
+
+</VBox>
