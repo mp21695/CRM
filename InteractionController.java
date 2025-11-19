@@ -16,7 +16,21 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
+import java.io.File;
+import java.io.PrintWriter;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
+
+import javafx.stage.FileChooser;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.Dialog;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.Label;
+import javafx.scene.layout.GridPane;
+
 public class InteractionController {
+
 
     @FXML private ComboBox<Customer> customerCombo;
     @FXML private ComboBox<InteractionType> typeCombo;
@@ -35,6 +49,27 @@ public class InteractionController {
     private boolean isEditMode = false;
 
     private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm");
+
+
+    private void exportInteractionsToCSV(List<Interaction> list, File file) {
+        try (PrintWriter pw = new PrintWriter(file, "UTF-8")) {
+            pw.println("ID,Customer,Type,Date,Outcome");
+
+            for (Interaction i : list) {
+                pw.println(
+                        i.getInteractionId() + "," +
+                                "\"" + i.getCustomer().getFullName() + "\"," +
+                                "\"" + i.getInteractionType().toString() + "\"," +
+                                i.getInteractionDate().toString() + "," +
+                                "\"" + i.getOutcome() + "\""
+                );
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            showError("Error", "Could not save file: " + e.getMessage());
+        }
+    }
 
     @FXML
     public void initialize() {
@@ -242,5 +277,61 @@ public class InteractionController {
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
+    }
+
+    @FXML
+    private void handleGenerateInteractionReport() {
+        // choose dates
+        DatePicker startPicker = new DatePicker();
+        DatePicker endPicker = new DatePicker();
+
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Generate Interaction Report");
+
+        GridPane grid = new GridPane();
+        grid.setHgap(10);
+        grid.setVgap(10);
+
+        grid.add(new Label("Start Date:"), 0, 0);
+        grid.add(startPicker, 1, 0);
+
+        grid.add(new Label("End Date:"), 0, 1);
+        grid.add(endPicker, 1, 1);
+
+        dialog.getDialogPane().setContent(grid);
+        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+        Optional<ButtonType> result = dialog.showAndWait();
+        if (!result.isPresent() || result.get() != ButtonType.OK) return;
+
+        LocalDate start = startPicker.getValue();
+        LocalDate end = endPicker.getValue();
+
+        if (start == null || end == null) {
+            showError("Error", "Both dates are required.");
+            return;
+        }
+
+        if (end.isBefore(start)) {
+            showError("Error", "End date must be after start date.");
+            return;
+        }
+
+        List<Interaction> data = interactionDAO.getInteractionsByDateRange(start, end);
+
+        if (data.isEmpty()) {
+            showInfo("No Data", "No interactions found for the selected range.");
+            return;
+        }
+
+        // export file
+        FileChooser fc = new FileChooser();
+        fc.getExtensionFilters().add(new FileChooser.ExtensionFilter("CSV Files", "*.csv"));
+        File file = fc.showSaveDialog(null);
+
+        if (file == null) return;
+
+        exportInteractionsToCSV(data, file);
+        showInfo("Success", "Report saved successfully.");
     }
 }

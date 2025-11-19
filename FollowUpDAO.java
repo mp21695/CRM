@@ -75,6 +75,7 @@ public class FollowUpDAO {
                 System.out.println("FollowUp saved successfully: " + followUp.getTitle());
             } else {
                 // Existing follow-up
+                beforeUpdateProcedure(session, followUp);
                 session.merge(followUp);
                 System.out.println("FollowUp updated successfully: " + followUp.getTitle());
             }
@@ -288,6 +289,17 @@ public class FollowUpDAO {
             if (session != null && session.isOpen()) {
                 session.close();
             }
+        }
+    }
+
+    private void beforeUpdateProcedure(Session session, FollowUp fu) {
+        if (fu.getStatus().equals("COMPLETED") && fu.getCompletedDate() == null) {
+            fu.setCompletedDate(LocalDateTime.now());
+        }
+
+        // Enforce mandatory follow-up type
+        if (fu.getFollowUpType() == null || fu.getFollowUpType().trim().isEmpty()) {
+            fu.setFollowUpType("GENERAL");
         }
     }
 

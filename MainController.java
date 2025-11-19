@@ -22,6 +22,10 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Optional;
 
+import java.io.PrintWriter;
+
+import java.io.File;
+
 public class MainController {
 
     // Dashboard Labels
@@ -197,6 +201,27 @@ public class MainController {
             customerList.addAll(results);
         }
     }
+
+    private void exportInteractionsToCSV(List<Interaction> list, File file) {
+        try (PrintWriter pw = new PrintWriter(file, "UTF-8")) {
+
+            pw.println("ID,Customer,Type,Date,Outcome");
+
+            for (Interaction i : list) {
+                pw.println(
+                        i.getInteractionId() + "," +
+                                "\"" + i.getCustomer().getFullName() + "\"," +
+                                "\"" + i.getInteractionType().toString() + "\"," +
+                                "\"" + i.getInteractionDate().toString() + "\"," +
+                                "\"" + (i.getOutcome() != null ? i.getOutcome() : "") + "\""
+                );
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            showError("Error", "Could not save file: " + e.getMessage());
+        }
+    }
     /*
     private void filterFollowUps() {
         String filter = followUpFilterCombo.getValue();
@@ -230,6 +255,38 @@ public class MainController {
     private void handleExit() {
         Platform.exit();
         System.exit(0);
+    }
+
+    public void handleGenerateReport() {
+
+        try {
+            InteractionDAO dao = new InteractionDAO();
+            List<Interaction> list = dao.getAllInteractions();
+
+            PrintWriter writer = new PrintWriter("interaction_report.csv");
+
+            writer.println("ID,Customer,Type,DateTime,Outcome");
+
+            for (Interaction i : list) {
+                writer.println(
+                        i.getInteractionId() + "," +
+                                i.getCustomer().getFirstName() + " " + i.getCustomer().getLastName() + "," +
+                                i.getInteractionType() + "," +
+                                i.getInteractionDate() + "," +
+                                i.getOutcome()
+                );
+            }
+
+            writer.close();
+
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setHeaderText("Report Generated");
+            alert.setContentText("File saved: interaction_report.csv");
+            alert.show();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     // Customer Actions
@@ -549,5 +606,37 @@ public class MainController {
         alert.setHeaderText(null);
         alert.setContentText(message);
         return alert.showAndWait();
+    }
+
+    @FXML
+    private void handleEditFollowUp() {
+        FollowUp selected = followUpTable.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            showWarning("No Selection", "Please select a follow-up to edit.");
+            return;
+        }
+
+        try {
+            // MUST MATCH THE EXACT NAME THAT Add Follow-up USES
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/followUP.fxml"));
+            Parent root = loader.load();
+
+            FollowUpController controller = loader.getController();
+            controller.setMainController(this);
+            controller.setFollowUp(selected);  // load existing data into form
+
+            Stage stage = new Stage();
+            stage.setTitle("Edit Follow-up");
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setScene(new Scene(root));
+            stage.showAndWait();
+
+            loadFollowUps();
+            loadDashboardData();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            showError("Error", "Could not open follow-up form: " + e.getMessage());
+        }
     }
 }

@@ -64,4 +64,6 @@
         <Button fx:id="cancelButton" text="Cancel" onAction="#handleCancel" prefWidth="100"/>
     </HBox>
 
+    <Button text="Generate Report" onAction="#handleGenerateInteractionReport" />
+
 </VBox>

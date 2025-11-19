@@ -188,9 +188,20 @@ public class FollowUp {
     }
 
     public boolean isOverdue() {
-        return scheduledDate != null
-                && scheduledDate.isBefore(LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES))
-                && !"Completed".equalsIgnoreCase(status);
+        if (scheduledDate == null) {
+            return false;
+        }
+
+        boolean isOverdue = "PENDING".equalsIgnoreCase(status) &&
+                scheduledDate.isBefore(LocalDateTime.now());
+
+        // Debug output
+        System.out.println("FollowUp ID: " + id + ", Status: " + status +
+                ", Scheduled: " + scheduledDate +
+                ", Now: " + LocalDateTime.now() +
+                ", IsOverdue: " + isOverdue);
+
+        return isOverdue;
     }
 
     @Override

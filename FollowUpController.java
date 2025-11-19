@@ -93,7 +93,9 @@ public class FollowUpController {
             }
 
             titleField.setText(followUp.getTitle());
-            descriptionArea.setText(followUp.getDescription());
+            descriptionArea.setText(
+                    followUp.getDescription() != null ? followUp.getDescription() : ""
+            );
 
             LocalDateTime scheduled = followUp.getScheduledDate();
             scheduledDatePicker.setValue(scheduled.toLocalDate());
@@ -137,7 +139,15 @@ public class FollowUpController {
     }
 
     private void updateFollowUp() {
+        FollowUp oldData = new FollowUp();
+        oldData.setFollowUpId(followUp.getFollowUpId());
+        oldData.setStatus(followUp.getStatus());
+        oldData.setScheduledDate(followUp.getScheduledDate());
+
         setFollowUpData(followUp);
+
+        fireBeforeUpdateTrigger(oldData, followUp);
+
         followUpDAO.updateFollowUp(followUp);
         showInfo("Success", "Follow-up updated successfully!");
     }
@@ -145,7 +155,8 @@ public class FollowUpController {
     private void setFollowUpData(FollowUp fu) {
         fu.setCustomer(customerCombo.getValue());
         fu.setTitle(titleField.getText().trim());
-        fu.setDescription(descriptionArea.getText().trim());
+        String desc = descriptionArea.getText();
+        fu.setDescription(desc != null ? desc.trim() : "");
         fu.setScheduledDate(parseDateTime());
         fu.setPriority(priorityCombo.getValue());
         fu.setStatus(statusCombo.getValue());
@@ -245,5 +256,19 @@ public class FollowUpController {
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
+    }
+
+    private void fireBeforeUpdateTrigger(FollowUp oldData, FollowUp newData) {
+        // Simulate trigger: FOR EACH ROW BEFORE UPDATE
+        if (!oldData.getStatus().equals(newData.getStatus()) &&
+                newData.getStatus().equals("COMPLETED")) {
+
+            newData.setCompletedDate(LocalDateTime.now());
+        }
+
+        // Prevent invalid date modifications
+        if (newData.getScheduledDate().isBefore(LocalDateTime.now())) {
+            throw new RuntimeException("Cannot schedule a follow-up in the past!");
+        }
     }
 }

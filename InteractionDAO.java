@@ -9,6 +9,9 @@ import org.hibernate.query.Query;
 import java.util.Collections;
 import java.util.List;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 public class InteractionDAO {
 
     /**
@@ -132,11 +135,7 @@ public class InteractionDAO {
         }
     }
 
-    /**
-     * Deletes an interaction from the database.
-     * ✅ FIXED: Improved delete method with better error handling
-     * @param interaction The interaction entity to delete.
-     */
+
     public void deleteInteraction(Interaction interaction) {
         Transaction transaction = null;
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
@@ -167,6 +166,27 @@ public class InteractionDAO {
             }
             e.printStackTrace();
             throw new RuntimeException("Error deleting interaction: " + e.getMessage(), e);
+        }
+    }
+
+    public List<Interaction> getInteractionsByDateRange(LocalDate start, LocalDate end) {
+        Session session = HibernateUtil.getSessionFactory().openSession();
+        try {
+            String hql = "FROM Interaction i " +
+                    "WHERE i.interactionDate >= :startDate " +
+                    "AND i.interactionDate <= :endDate " +
+                    "ORDER BY i.interactionDate DESC";
+
+            LocalDateTime startDateTime = start.atStartOfDay();
+            LocalDateTime endDateTime = end.atTime(23, 59, 59);
+
+            return session.createQuery(hql, Interaction.class)
+                    .setParameter("startDate", startDateTime)
+                    .setParameter("endDate", endDateTime)
+                    .list();
+
+        } finally {
+            session.close();
         }
     }
 

@@ -110,7 +110,7 @@
 
                     <HBox spacing="10" alignment="CENTER_LEFT">
                         <Label text="Search:"/>
-                        <TextField fx:id="customerSearchField" promptText="Search by name, email, or company..."
+                        <TextField fx:id="customerSearchField" promptText="Search by first name, email, or company..."
                                    prefWidth="300"/>
                         <Region HBox.hgrow="ALWAYS"/>
                         <Button text="Add Customer" onAction="#handleAddCustomer" styleClass="primary-button"/>
@@ -142,7 +142,9 @@
                     <HBox spacing="10" alignment="CENTER_RIGHT">
                         <Button text="Add Interaction" onAction="#handleAddInteraction" styleClass="primary-button"/>
                         <Button text="Delete" onAction="#handleDeleteInteraction"/>
+                        <Button text="Generate Report" onAction="#handleGenerateReport" styleClass="primary-button"/>
                     </HBox>
+
 
                     <TableView fx:id="interactionTable" VBox.vgrow="ALWAYS">
                         <columns>
@@ -166,8 +168,10 @@
 
                     <HBox spacing="10" alignment="CENTER_RIGHT">
                         <Button text="Schedule Follow-up" onAction="#handleAddFollowUp" styleClass="primary-button"/>
+                        <Button text="Edit" onAction="#handleEditFollowUp"/>
                         <Button text="Delete" onAction="#handleDeleteFollowUp"/>
                     </HBox>
+
 
                     <TableView fx:id="followUpTable" VBox.vgrow="ALWAYS">
                         <columns>
